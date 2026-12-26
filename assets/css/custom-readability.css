@@ -1,0 +1,1012 @@
+/* ==========================================================================
+   온두콩두의 일상이야기 — 가독성 + 디자인 리뉴얼 (단일 CSS 오버레이)
+   --------------------------------------------------------------------------
+   대상: Jekyll Minimal Mistakes 4.15.x (skin: default)
+   적용 방법 (파일 2개만 변경):
+     1) 이 파일을 저장소의 assets/css/custom-readability.css 로 추가
+     2) _includes/head/custom.html 끝에 아래 한 줄 추가
+        <link rel="stylesheet" href="{{ '/assets/css/custom-readability.css' | relative_url }}">
+
+   - Pretendard 글꼴은 아래 @import 로 jsDelivr CDN 에서 불러옵니다.
+   - Jekyll 템플릿/애드센스는 전혀 건드리지 않는 순수 CSS 오버레이입니다.
+   - 모든 페이지(글 190+개, 목록/카테고리)에 한 번에 적용됩니다.
+   ========================================================================== */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+/* --------------------------------------------------------------------------
+   1. 디자인 토큰 (Toss·Velog 느낌의 차분한 슬레이트 잉크 + 선명한 블루)
+   -------------------------------------------------------------------------- */
+:root {
+  --mm-ink: #191f28;          /* 제목·핵심 텍스트 */
+  --mm-body: #222222;         /* 본문 */
+  --mm-sub: #4e5968;          /* 보조 텍스트 */
+  --mm-muted: #8b95a1;        /* 메타·캡션 */
+  --mm-line: #e5e8eb;         /* 기본 구분선 */
+  --mm-line-soft: #eef1f4;    /* 옅은 구분선 */
+  --mm-line-faint: #eceff3;   /* 헤어라인 (헤더/푸터) */
+  --mm-surface: #f9fafb;      /* 푸터·표면 */
+  --mm-soft: #f2f4f6;         /* 칩·표 헤더 */
+  --mm-card: #f8f9fb;         /* 작성자 카드 */
+  --mm-accent: #3182f6;       /* 포인트 블루 */
+  --mm-accent-strong: #1b64da;
+  --mm-accent-soft: #e8f3ff;
+  --mm-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. 기본 타이포그래피 / 글꼴
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 애드센스 자동광고(가끔 390px full-bleed) 때문에 생기는 2px 가로 넘침 방지.
+   overflow: clip 은 스크롤 컨테이너를 만들지 않아 sticky 헤더에 영향을 주지 않음. */
+html,
+body {
+  overflow-x: clip;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+button, input, select, textarea,
+.page__title, .page__meta, .page__content,
+.page__content p, .page__content li, .page__content td, .page__content th,
+.page__content blockquote, .page__content dt, .page__content dd,
+.greedy-nav, .greedy-nav a, .site-title,
+.sidebar, .sidebar p, .sidebar li, .author__name, .author__bio, .author__urls, .author__urls a,
+.btn, .archive__item-title, .archive__item-excerpt, .page__related-title,
+.pagination--pager, .page__share-title, .page__taxonomy-item,
+.page__footer, .page__footer a, .page__footer-copyright, .page__footer-follow li {
+  font-family: var(--mm-font);
+}
+
+body {
+  color: var(--mm-body);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+::selection {
+  background: rgba(49, 130, 246, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   3. 상단 헤더 (masthead) — 얇고 깔끔한 화이트 바 + 헤어라인 + 은은한 블러
+   -------------------------------------------------------------------------- */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--mm-line-faint);
+  box-shadow: 0 1px 0 rgba(25, 31, 40, 0.02);
+}
+
+.masthead__inner-wrap {
+  padding: 2px 16px;
+  min-height: 54px;
+  align-items: center;
+  font-family: var(--mm-font);
+}
+
+.greedy-nav {
+  min-height: 48px;
+  background: transparent;
+}
+
+.greedy-nav a {
+  margin: 0 5px;
+  padding: 6px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mm-sub);
+  transition: color 0.15s ease;
+}
+
+.greedy-nav a:hover {
+  color: var(--mm-ink);
+}
+
+.greedy-nav a.site-title {
+  margin-left: 0;
+  margin-right: 8px;
+  padding-left: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--mm-ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.greedy-nav .visible-links a::before {
+  height: 2px;
+  bottom: 2px;
+  border-radius: 2px;
+  background: var(--mm-accent);
+}
+
+.greedy-nav .visible-links a:hover {
+  color: var(--mm-accent);
+}
+
+.greedy-nav__toggle .navicon,
+.greedy-nav__toggle .navicon::before,
+.greedy-nav__toggle .navicon::after {
+  background: var(--mm-ink);
+}
+
+/* 접힌 메뉴 드롭다운 */
+.greedy-nav .hidden-links {
+  padding: 6px;
+  border: 1px solid var(--mm-line);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(25, 31, 40, 0.12);
+}
+
+.greedy-nav .hidden-links li {
+  border-bottom: 1px solid var(--mm-soft);
+}
+
+.greedy-nav .hidden-links li:last-child {
+  border-bottom: 0;
+}
+
+.greedy-nav .hidden-links a {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mm-sub);
+}
+
+.greedy-nav .hidden-links a:hover {
+  background: var(--mm-accent-soft);
+  color: var(--mm-accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   4. 작성자 프로필 (모바일: 한 줄 카드 / Follow 필 버튼)
+   -------------------------------------------------------------------------- */
+.author__avatar img {
+  border-radius: 50%;
+}
+
+.author__urls a {
+  font-size: 13px;
+}
+
+.author__urls-wrapper .btn {
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--mm-accent);
+  background: #fff;
+  border: 1px solid #d3e2fb;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.author__urls-wrapper .btn:hover {
+  background: var(--mm-accent-soft);
+  border-color: #b9d3fa;
+}
+
+@media (max-width: 63.99em) {
+  #main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .sidebar,
+  .sidebar.sticky {
+    margin: 10px 0 14px;
+    padding: 10px 12px;
+    background: var(--mm-card);
+    border: 1px solid var(--mm-line-soft);
+    border-radius: 14px;
+  }
+
+  .sidebar > div[itemscope] {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .sidebar .author__avatar,
+  .sidebar .author__content,
+  .sidebar .author__urls-wrapper {
+    display: block;
+  }
+
+  .sidebar .author__avatar {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    vertical-align: middle;
+  }
+
+  .sidebar .author__avatar img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    max-width: none;
+    padding: 0;
+    border: 1px solid var(--mm-line);
+    object-fit: cover;
+    background: #fff;
+  }
+
+  .sidebar .author__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    line-height: 1.3;
+  }
+
+  .sidebar .author__name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--mm-ink);
+  }
+
+  .sidebar .author__bio {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--mm-muted);
+    letter-spacing: -0.01em;
+  }
+
+  .sidebar .author__urls-wrapper {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sidebar .author__urls-wrapper button {
+    margin: 0;
+  }
+
+  .sidebar .author__urls {
+    top: 100%;
+    right: 0;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--mm-line);
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(25, 31, 40, 0.12);
+    z-index: 30;
+  }
+
+  .sidebar .author__urls::before,
+  .sidebar .author__urls::after {
+    display: none;
+  }
+}
+
+/* 데스크톱 사이드바: 흐릿하게 흐려지던 투명도 제거 */
+@media (min-width: 64em) {
+  .sidebar {
+    opacity: 0.96;
+  }
+
+  .sidebar .author__avatar img {
+    width: 84px;
+    height: 84px;
+    max-width: 84px;
+    padding: 0;
+    border: 1px solid var(--mm-line);
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+  }
+
+  .sidebar .author__name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--mm-ink);
+  }
+
+  .sidebar .author__bio,
+  .sidebar .author__urls {
+    color: var(--mm-muted);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. 글 제목 · 읽는 시간 메타
+   -------------------------------------------------------------------------- */
+.page .page__inner-wrap {
+  margin-top: 4px;
+}
+
+.page__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.035em;
+  color: #111;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* 읽는 시간 — 작은 회색 알약 배지 */
+.page .page__inner-wrap > header .page__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  float: none;
+  clear: none;
+  width: auto;
+  margin: 14px 0 20px;
+  padding: 5px 11px 5px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--mm-sub);
+  background: var(--mm-soft);
+  border-radius: 999px;
+}
+
+.page .page__inner-wrap > header .page__meta .fa-clock,
+.page .page__inner-wrap > header .page__meta .fas,
+.page .page__inner-wrap > header .page__meta .far {
+  font-size: 10.5px;
+  color: var(--mm-muted);
+}
+
+@media (min-width: 64em) {
+  .page .page__inner-wrap {
+    margin-top: 18px;
+  }
+
+  .page__title {
+    font-size: 30px;
+    line-height: 1.34;
+  }
+
+  .page .page__inner-wrap > header .page__meta {
+    margin: 16px 0 26px;
+    font-size: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. 본문 — 한국어 가독성 (keep-all 줄바꿈 · 넉넉한 행간 · 16px)
+   -------------------------------------------------------------------------- */
+.page__content {
+  font-size: 16px;
+  line-height: 1.78;
+  letter-spacing: -0.01em;
+  color: var(--mm-body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 63.99em) {
+  .page__content {
+    font-size: 15.5px;
+  }
+}
+
+.page__content p,
+.page__content li,
+.page__content dl,
+.page__content dd {
+  font-size: 1em;
+  line-height: 1.78;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.page__content p {
+  margin: 0 0 1.15em;
+}
+
+.page__content strong {
+  font-weight: 700;
+  color: var(--mm-ink);
+}
+
+.page__content a:not(.btn) {
+  color: var(--mm-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(49, 130, 246, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.page__content a:not(.btn):hover {
+  color: var(--mm-accent-strong);
+  text-decoration-color: var(--mm-accent-strong);
+}
+
+/* 소제목 (H2) — 왼쪽 블루 액센트 바 */
+.page__content h2 {
+  position: relative;
+  margin: 2.2em 0 0.85em;
+  padding: 1px 0 1px 12px;
+  border: 0;
+  border-left: 4px solid var(--mm-accent);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.03em;
+  color: var(--mm-ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  scroll-margin-top: 70px;
+}
+
+.page__content h2:first-child {
+  margin-top: 1.2em;
+}
+
+/* 하위 소제목 (H3) */
+.page__content h3 {
+  margin: 1.9em 0 0.6em;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  color: var(--mm-ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  scroll-margin-top: 70px;
+}
+
+.page__content h4 {
+  margin: 1.6em 0 0.5em;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mm-ink);
+  word-break: keep-all;
+}
+
+@media (min-width: 64em) {
+  .page__content h2 {
+    margin-top: 2.4em;
+    padding-left: 14px;
+    font-size: 24px;
+  }
+
+  .page__content h3 {
+    font-size: 19px;
+  }
+}
+
+/* 목록 */
+.page__content ul,
+.page__content ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.35em;
+}
+
+.page__content ul li,
+.page__content ol li {
+  margin-bottom: 0.45em;
+  padding-left: 0.1em;
+}
+
+.page__content ul li::marker {
+  color: var(--mm-muted);
+}
+
+.page__content ol li::marker {
+  font-weight: 700;
+  color: var(--mm-sub);
+}
+
+.page__content li > ul,
+.page__content li > ol {
+  margin-top: 0.45em;
+}
+
+/* 인용구 — 둥근 카드 (한국어에선 이탤릭 금지) */
+.page__content blockquote {
+  margin: 1.8em 0 2em;
+  padding: 15px 16px 15px 17px;
+  font-style: normal;
+  font-size: 14.5px;
+  line-height: 1.74;
+  color: #333d4b;
+  background: #f6f8fa;
+  border: 0;
+  border-left: 4px solid var(--mm-accent);
+  border-radius: 0 12px 12px 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.page__content blockquote p {
+  margin: 0;
+  font-size: 1em;
+  line-height: inherit;
+  color: inherit;
+}
+
+.page__content blockquote p + p {
+  margin-top: 0.55em;
+}
+
+.page__content blockquote cite {
+  font-style: normal;
+  color: var(--mm-muted);
+  font-size: 0.9em;
+}
+
+@media (min-width: 64em) {
+  .page__content blockquote {
+    padding: 18px 22px;
+    font-size: 15.5px;
+  }
+}
+
+/* 구분선 */
+.page__content hr {
+  margin: 2.2em 0;
+  border: 0;
+  border-top: 1px solid var(--mm-line);
+  height: 0;
+  background: transparent;
+}
+
+/* 이미지 — 둥근 모서리 + 은은한 그림자 */
+.page__content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(25, 31, 40, 0.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  background: #fff;
+}
+
+.page__content p > img {
+  margin: 6px 0 10px;
+}
+
+.page__content a:not(.btn):hover img {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.09);
+}
+
+/* 표 — 모바일에서도 읽히는 13px, 가로 구분선만, 부드러운 헤더 */
+.page__content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.4em 0 1.9em;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border-top: 1px solid var(--mm-line);
+  border-bottom: 1px solid var(--mm-line);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  background: #fff;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.page__content table + table {
+  margin-top: 1em;
+}
+
+.page__content thead {
+  background: var(--mm-soft);
+  border: 0;
+}
+
+.page__content th {
+  padding: 10px 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--mm-sub);
+  text-align: left;
+  vertical-align: middle;
+  border: 0;
+  border-bottom: 1px solid var(--mm-line);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.page__content td {
+  padding: 11px 9px;
+  vertical-align: middle;
+  color: #333d4b;
+  border: 0;
+  border-bottom: 1px solid var(--mm-line-soft);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.page__content tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.page__content tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.page__content td:first-child {
+  font-weight: 600;
+  color: var(--mm-ink);
+}
+
+.page__content td code,
+.page__content th code {
+  font-size: 0.9em;
+  white-space: normal;
+  word-break: break-word;
+}
+
+@media (min-width: 64em) {
+  .page__content table {
+    font-size: 14.5px;
+  }
+
+  .page__content th {
+    padding: 12px 13px;
+    font-size: 13.5px;
+  }
+
+  .page__content td {
+    padding: 13px 13px;
+  }
+}
+
+/* 인라인 코드 · 코드 블록 */
+.page__content code,
+.page__content kbd,
+.page__content samp,
+.page__content pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.page__content p > code,
+.page__content li > code,
+.page__content td > code {
+  padding: 2px 6px;
+  font-size: 0.86em;
+  color: #33415c;
+  background: var(--mm-soft);
+  border-radius: 6px;
+}
+
+.page__content pre {
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  background: #f6f8fa;
+  border: 1px solid var(--mm-line-soft);
+}
+
+/* 태그 칩 */
+.page__taxonomy-item {
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mm-sub);
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-line);
+  border-radius: 999px;
+}
+
+.page__taxonomy-item:hover {
+  color: var(--mm-accent);
+  border-color: #c9ddfb;
+  background: var(--mm-accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   7. 공유 버튼 · 이전/다음 글 · 관련 글 카드
+   -------------------------------------------------------------------------- */
+.page__share {
+  margin-top: 2.2em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--mm-line-faint);
+}
+
+.page__share-title,
+.page__related-title {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--mm-muted);
+}
+
+.page__share .btn {
+  margin: 0 4px 6px 0;
+  padding: 8px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  margin-top: 2em;
+  padding-top: 1.6em;
+  border-top: 1px solid var(--mm-line-faint);
+}
+
+.pagination--pager {
+  float: none;
+  flex: 1 1 0;
+  width: auto;
+  margin: 0 !important;
+  padding: 13px 14px;
+  font-family: var(--mm-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--mm-sub);
+  background: #fff;
+  border: 1px solid var(--mm-line);
+  border-radius: 12px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.pagination--pager:first-child,
+.pagination--pager:last-child {
+  border-radius: 12px;
+}
+
+.pagination--pager:hover {
+  background: var(--mm-accent-soft);
+  color: var(--mm-accent-strong);
+  border-color: #c9ddfb;
+}
+
+.pagination--pager.disabled {
+  color: #b0b8c1;
+  background: var(--mm-surface);
+  border-color: var(--mm-line-soft);
+}
+
+.page__related {
+  margin-top: 2.6em;
+  padding-top: 1.7em;
+  border-top: 1px solid var(--mm-line-faint);
+}
+
+@media (max-width: 63.99em) {
+  .page__related {
+    width: 100%;
+  }
+}
+
+.page__related .grid__item {
+  margin-bottom: 12px;
+}
+
+.page__related .archive__item {
+  position: relative;
+  margin: 0;
+  padding: 16px 16px 15px;
+  background: #fff;
+  border: 1px solid #e7ebef;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(25, 31, 40, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.page__related .archive__item:hover {
+  border-color: #cfdcf3;
+  box-shadow: 0 8px 22px rgba(25, 31, 40, 0.08);
+}
+
+.page__related .archive__item-title {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.page__related .archive__item-title a {
+  color: var(--mm-ink);
+  text-decoration: none;
+}
+
+.page__related .archive__item:hover .archive__item-title a {
+  color: var(--mm-accent);
+}
+
+.page__related .grid__item .page__meta {
+  display: block;
+  margin: 0 0 7px;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mm-muted);
+  background: none;
+  border-radius: 0;
+}
+
+.page__related .grid__item .archive__item-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: #6b7684;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   8. 푸터 — 밝은 회색 면 + 조용한 간격
+   -------------------------------------------------------------------------- */
+.page__footer {
+  margin-top: 2.4em;
+  background: var(--mm-surface);
+  border-top: 1px solid var(--mm-line-faint);
+  color: var(--mm-muted);
+}
+
+.page__footer footer {
+  margin-top: 0;
+  /* 좌우 14px = #main 과 같은 여백 → 푸터 자동광고(390px)가 화면에 정확히 맞음 */
+  padding: 18px 14px 26px;
+}
+
+.page__footer-follow li {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.page__footer-follow a {
+  padding-right: 14px;
+  font-weight: 600;
+  color: var(--mm-sub);
+}
+
+.page__footer a:hover {
+  color: var(--mm-accent);
+  text-decoration: none;
+}
+
+.page__footer .fas,
+.page__footer .fab,
+.page__footer .far,
+.page__footer .fal {
+  color: var(--mm-muted);
+}
+
+.page__footer-copyright {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #b0b8c1;
+}
+
+/* --------------------------------------------------------------------------
+   9. 목록 / 아카이브 페이지 (/blog/, /categories/) — 밑줄 링크 대신 깔끔한 리스트
+   -------------------------------------------------------------------------- */
+.archive .page__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.archive__subtitle {
+  margin: 1.6em 0 0.7em;
+  padding-bottom: 0.45em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--mm-muted);
+  border-bottom: 1px solid var(--mm-line-faint);
+}
+
+.list__item {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--mm-line-faint);
+}
+
+.list__item:last-child {
+  border-bottom: 0;
+}
+
+.list__item .archive__item {
+  margin-bottom: 0;
+}
+
+.list__item .archive__item-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.list__item .archive__item-title a {
+  color: var(--mm-ink);
+  text-decoration: none;
+}
+
+.list__item .archive__item-title a:hover {
+  color: var(--mm-accent);
+}
+
+.list__item .page__meta {
+  margin: 2px 0 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mm-muted);
+}
+
+.list__item .archive__item-excerpt {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #6b7684;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 64em) {
+  .masthead__inner-wrap {
+    padding: 2px 24px;
+    min-height: 60px;
+  }
+
+  .greedy-nav a.site-title {
+    font-size: 20px;
+  }
+
+  .greedy-nav a {
+    margin: 0 10px;
+    font-size: 15px;
+  }
+
+  .page__footer footer {
+    padding: 22px 24px 30px;
+  }
+}
